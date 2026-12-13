@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#16866a" name="theme-color"/>
+  <title>
+   Create your account | SplitMate
+  </title>
+  <link href="assets/logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer="" src="js/ui.js">
+  </script>
+ </head>
+ <body data-page="register">
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <div class="auth-page">
+   <header class="auth-header">
+    <a class="brand" href="index.html">
+     <img alt="" src="assets/logo.svg"/>
+     SplitMate
+    </a>
+   </header>
+   <main class="auth-layout" id="main">
+    <aside class="auth-aside">
+     <span class="eyebrow">
+      Expenses without the awkward maths
+     </span>
+     <h1>
+      Share the cost.
+      <br/>
+      Keep it fair.
+     </h1>
+     <p>
+      Track group expenses, split costs equally and see who owes what, all in one place.
+     </p>
+     <div aria-label="Example balance" class="auth-preview">
+      <div class="row">
+       <span class="small muted">
+        Apartment 24 · Your balance
+       </span>
+       <svg aria-hidden="true" class="icon">
+        <use href="assets/icons.svg#wallet">
+        </use>
+       </svg>
+      </div>
+      <strong class="stat-value positive">
+       +10,000 ₸
+      </strong>
+      <div class="row">
+       <span>
+        Groceries
+       </span>
+       <strong>
+        20,000 ₸
+       </strong>
+      </div>
+      <div class="row">
+       <span>
+        Internet
+       </span>
+       <strong>
+        8,000 ₸
+       </strong>
+      </div>
+     </div>
+    </aside>
+    <section aria-labelledby="auth-title" class="auth-content">
+     <header>
+      <h1 id="auth-title">
+       Create your account
+      </h1>
+      <p>
+       Start managing shared expenses together.
+      </p>
+     </header>
+     <form class="form" data-action="register" data-feedback="auth-error" id="auth-form" method="post">
+      <div class="field">
+       <label for="name">
+        Full name
+       </label>
+       <input autocomplete="name" id="name" maxlength="60" name="name" placeholder="Your name" required=""/>
+      </div>
+      <div class="field">
+       <label for="email">
+        Email address
+       </label>
+       <input autocomplete="email" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+      </div>
+      <div class="field">
+       <label for="password">
+        Password
+       </label>
+       <div class="password-wrap">
+        <input autocomplete="new-password" id="password" minlength="8" name="password" placeholder="At least 8 characters" required="" type="password"/>
+        <button aria-label="Show password" aria-pressed="false" class="icon-btn" data-password="password" type="button">
+         <svg aria-hidden="true" class="icon">
+          <use href="assets/icons.svg#eye">
+          </use>
+         </svg>
+        </button>
+       </div>
+      </div>
+      <div class="field">
+       <label for="confirm-password">
+        Confirm password
+       </label>
+       <div class="password-wrap">
+        <input autocomplete="new-password" id="confirm-password" minlength="8" name="confirm_password" placeholder="Repeat your password" required="" type="password"/>
+        <button aria-label="Show password" aria-pressed="false" class="icon-btn" data-password="confirm-password" type="button">
+         <svg aria-hidden="true" class="icon">
+          <use href="assets/icons.svg#eye">
+          </use>
+         </svg>
+        </button>
+       </div>
+      </div>
+      <p class="field-error" id="auth-error" role="alert">
+      </p>
+      <button class="btn primary full" type="submit">
+       Create account
+       <svg aria-hidden="true" class="icon">
+        <use href="assets/icons.svg#arrow-right">
+        </use>
+       </svg>
+      </button>
+     </form>
+     <p class="auth-switch">
+      Already have an account?
+      <a href="login.html">
+       Sign in
+      </a>
+     </p>
+     <p class="auth-note">
+      Interface preview only. Account access will be connected to the API.
+     </p>
+     <a class="small" href="index.html">
+      Preview dashboard
+      <svg aria-hidden="true" class="icon">
+       <use href="assets/icons.svg#arrow-right">
+       </use>
+      </svg>
+     </a>
+    </section>
+   </main>
+  </div>
+  <footer class="footer">
+   SplitMate · Shared expenses, made simple.
+  </footer>
+  <div aria-live="polite" class="toast" hidden="" id="toast" role="status">
+  </div>
+ </body>
+</html>
