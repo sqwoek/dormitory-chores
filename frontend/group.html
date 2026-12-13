@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#16866a" name="theme-color"/>
+  <title>
+   Group details | SplitMate
+  </title>
+  <link href="assets/logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer="" src="js/ui.js">
+  </script>
+ </head>
+ <body data-page="group">
+  <a class="skip" href="#main">
+   Skip to content
+  </a>
+  <header class="topbar">
+   <nav aria-label="Main navigation" class="nav">
+    <a class="brand" href="index.html">
+     <img alt="" src="assets/logo.svg"/>
+     SplitMate
+    </a>
+    <div class="nav-right">
+     <a class="nav-link" href="index.html">
+      My groups
+     </a>
+     <span aria-hidden="true" class="avatar" data-user-initial="">
+      N
+     </span>
+     <span class="user-name small" data-user-name="">
+      Zhanibek
+     </span>
+     <a class="btn ghost" href="login.html" id="logout">
+      <svg aria-hidden="true" class="icon">
+       <use href="assets/icons.svg#logout">
+       </use>
+      </svg>
+      <span>
+       Log out
+      </span>
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main class="container" id="main">
+   <div class="demo-banner">
+    <svg aria-hidden="true" class="icon">
+     <use href="assets/icons.svg#info">
+     </use>
+    </svg>
+    <span>
+     Interface preview · Example data only. Forms will be connected to the API.
+    </span>
+   </div>
+   <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <a href="index.html">
+     <svg aria-hidden="true" class="icon">
+      <use href="assets/icons.svg#arrow-left">
+      </use>
+     </svg>
+     My groups
+    </a>
+    <span aria-hidden="true">
+     /
+    </span>
+    <span id="crumb-name">
+     Apartment 24
+    </span>
+   </nav>
+   <div class="notice error" hidden="" id="group-error" role="alert">
+    Group not found or unavailable.
+   </div>
+   <div data-group-id="apartment" id="group-content">
+    <header class="heading group-heading">
+     <div>
+      <span class="eyebrow">
+       Group overview
+      </span>
+      <h1 id="group-title">
+       Apartment 24
+      </h1>
+      <p id="group-description-text">
+       Shared living expenses
+      </p>
+      <div class="invite">
+       <span id="member-count">
+        4 members
+       </span>
+       <span aria-hidden="true">
+        ·
+       </span>
+       <span>
+        Invite code:
+       </span>
+       <code id="group-code">
+        APT824
+       </code>
+       <button aria-label="Copy invite code" class="icon-btn" id="copy-code" type="button">
+        <svg aria-hidden="true" class="icon">
+         <use href="assets/icons.svg#copy">
+         </use>
+        </svg>
+       </button>
+      </div>
+     </div>
+     <div class="actions">
+      <button class="btn primary" data-add="" id="add-expense" type="button">
+       <svg aria-hidden="true" class="icon">
+        <use href="assets/icons.svg#plus">
+        </use>
+       </svg>
+       Add expense
+      </button>
+     </div>
+    </header>
+    <section aria-label="Group overview" class="stats">
+     <article class="stat">
+      <div class="row">
+       <span class="stat-label">
+        Total expenses
+       </span>
+       <span class="stat-icon">
+        <svg aria-hidden="true" class="icon">
+         <use href="assets/icons.svg#receipt">
+         </use>
+        </svg>
+       </span>
+      </div>
+      <strong class="stat-value" id="group-total">
+       40,000 ₸
+      </strong>
+      <small>
+       All recorded expenses
+      </small>
+     </article>
+     <article class="stat">
+      <div class="row">
+       <span class="stat-label">
+        Your balance
+       </span>
+       <span class="stat-icon">
+        <svg aria-hidden="true" class="icon">
+         <use href="assets/icons.svg#wallet">
+         </use>
+        </svg>
+       </span>
+      </div>
+      <strong class="stat-value positive" id="your-balance">
+       +10,000 ₸
+      </strong>
+      <small>
+       Paid minus your shares
+      </small>
+     </article>
+     <article class="stat">
+      <div class="row">
+       <span class="stat-label">
+        Expenses recorded
+       </span>
+       <span class="stat-icon">
+        <svg aria-hidden="true" class="icon">
+         <use href="assets/icons.svg#list">
+         </use>
+        </svg>
+       </span>
+      </div>
+      <strong class="stat-value" id="expense-count">
+       3
+      </strong>
+      <small>
+       In this group
+      </small>
+     </article>
+    </section>
+    <section class="panel">
+     <div aria-label="Group sections" class="tabs" role="tablist">
+      <button aria-controls="panel-expenses" aria-selected="true" class="tab" id="tab-expenses" role="tab" type="button">
+       Expenses
+      </button>
+      <button aria-controls="panel-balances" aria-selected="false" class="tab" id="tab-balances" role="tab" tabindex="-1" type="button">
+       Balances
+      </button>
+      <button aria-controls="panel-members" aria-selected="false" class="tab" id="tab-members" role="tab" tabindex="-1" type="button">
+       Members
+      </button>
+     </div>
+     <section aria-labelledby="tab-expenses" class="tab-panel" id="panel-expenses" role="tabpanel" tabindex="0">
+      <div class="section-title">
+       <div>
+        <h2>
+         Recent expenses
+        </h2>
+        <p class="muted small">
+         View and manage shared purchases.
+        </p>
+       </div>
+       <div class="search">
+        <svg aria-hidden="true" class="icon">
+         <use href="assets/icons.svg#search">
+         </use>
+        </svg>
+        <label class="sr-only" for="expense-search">
+         Search expenses
+        </label>
+        <input id="expense-search" placeholder="Search expenses" type="search"/>
+       </div>
+      </div>
+      <div aria-live="polite" id="expense-state">
+       <p class="loading" data-state="loading" hidden="">
+        <span aria-hidden="true" class="spinner">
+        </span>
+        Loading…
+       </p>
+       <div class="empty" data-state="empty" hidden="">
+        <h3>
+         No expenses yet. Add your first expense.
+        </h3>
+       </div>
+       <p class="notice error" data-state="error" hidden="">
+        Could not load data. Please try again.
+       </p>
+       <p class="notice" data-state="success" hidden="">
+        Changes saved successfully.
+       </p>
+       <p class="empty" data-search-empty="" hidden="">
+        No matching results.
+       </p>
+      </div>
+      <div id="expense-list">
+       <!-- Example rows; data attributes support the edit form. -->
+       <article class="expense-row" data-amount="20000" data-description="Groceries" data-expense-id="e1" data-participants="u1,u2,u3,u4" data-payer-id="u1">
+        <span class="expense-icon">
+         <svg aria-hidden="true" class="icon">
+          <use href="assets/icons.svg#cart">
+          </use>
+         </svg>
+        </span>
+        <div class="grow">
+         <h3>
+          Groceries
+         </h3>
+         <p class="meta">
+          Paid by Zhanibek · 4 participants · Dec 12, 2026
+         </p>
+        </div>
+        <span class="money">
+         20,000 ₸
+        </span>
+        <div class="actions">
+         <button aria-label="Edit Groceries" class="icon-btn" data-edit="" title="Edit expense" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="assets/icons.svg#edit">
+           </use>
+          </svg>
+         </button>
+         <button aria-label="Delete Groceries" class="icon-btn delete" data-delete="" title="Delete expense" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="assets/icons.svg#trash">
+           </use>
+          </svg>
+         </button>
+        </div>
+       </article>
+       <article class="expense-row" data-amount="8000" data-description="Internet" data-expense-id="e2" data-participants="u1,u2,u3,u4" data-payer-id="u2">
+        <span class="expense-icon">
+         <svg aria-hidden="true" class="icon">
+          <use href="assets/icons.svg#wifi">
+          </use>
+         </svg>
+        </span>
+        <div class="grow">
+         <h3>
+          Internet
+         </h3>
+         <p class="meta">
+          Paid by Alisher · 4 participants · Dec 11, 2026
+         </p>
+        </div>
+        <span class="money">
+         8,000 ₸
+        </span>
+        <div class="actions">
+         <button aria-label="Edit Internet" class="icon-btn" data-edit="" title="Edit expense" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="assets/icons.svg#edit">
+           </use>
+          </svg>
+         </button>
+         <button aria-label="Delete Internet" class="icon-btn delete" data-delete="" title="Delete expense" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="assets/icons.svg#trash">
+           </use>
+          </svg>
+         </button>
+        </div>
+       </article>
+       <article class="expense-row" data-amount="12000" data-description="Household supplies" data-expense-id="e3" data-participants="u1,u2,u3,u4" data-payer-id="u3">
+        <span class="expense-icon">
+         <svg aria-hidden="true" class="icon">
+          <use href="assets/icons.svg#bag">
+          </use>
+         </svg>
+        </span>
+        <div class="grow">
+         <h3>
+          Household supplies
+         </h3>
+         <p class="meta">
+          Paid by Daniyar · 4 participants · Dec 10, 2026
+         </p>
+        </div>
+        <span class="money">
+         12,000 ₸
+        </span>
+        <div class="actions">
+         <button aria-label="Edit Household supplies" class="icon-btn" data-edit="" title="Edit expense" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="assets/icons.svg#edit">
+           </use>
+          </svg>
+         </button>
+         <button aria-label="Delete Household supplies" class="icon-btn delete" data-delete="" title="Delete expense" type="button">
+          <svg aria-hidden="true" class="icon">
+           <use href="assets/icons.svg#trash">
+           </use>
+          </svg>
+         </button>
+        </div>
+       </article>
+      </div>
+     </section>
+     <section aria-labelledby="tab-balances" class="tab-panel" hidden="" id="panel-balances" role="tabpanel" tabindex="0">
+      <div class="section-title">
+       <div>
+        <h2>
+         Member balances
+        </h2>
+        <p class="muted small">
+         Positive: is owed money. Negative: owes money.
+        </p>
+       </div>
+      </div>
+      <div id="balance-list">
+       <div class="balance-row">
+        <span aria-hidden="true" class="avatar">
+         N
+        </span>
+        <div class="grow">
+         <strong>
+          Zhanibek
+         </strong>
+         <span class="pill">
+          You
+         </span>
+         <p class="small muted">
+          Is owed money
+         </p>
+        </div>
+        <span class="money positive">
+         +10,000 ₸
+        </span>
+       </div>
+       <div class="balance-row">
+        <span aria-hidden="true" class="avatar">
+         A
+        </span>
+        <div class="grow">
+         <strong>
+          Alisher
+         </strong>
+         <p class="small muted">
+          Owes money
+         </p>
+        </div>
+        <span class="money negative">
+         −2,000 ₸
+        </span>
+       </div>
+       <div class="balance-row">
+        <span aria-hidden="true" class="avatar">
+         D
+        </span>
+        <div class="grow">
+         <strong>
+          Daniyar
+         </strong>
+         <p class="small muted">
+          Is owed money
+         </p>
+        </div>
+        <span class="money positive">
+         +2,000 ₸
+        </span>
+       </div>
+       <div class="balance-row">
+        <span aria-hidden="true" class="avatar">
+         A
+        </span>
+        <div class="grow">
+         <strong>
+          Arman
+         </strong>
+         <p class="small muted">
+          Owes money
+         </p>
+        </div>
+        <span class="money negative">
+         −10,000 ₸
+        </span>
+       </div>
+      </div>
+      <p class="notice">
+       Balances are for tracking only. Payments are not processed by SplitMate.
+      </p>
+     </section>
+     <section aria-labelledby="tab-members" class="tab-panel" hidden="" id="panel-members" role="tabpanel" tabindex="0">
+      <div class="section-title">
+       <div>
+        <h2>
+         Group members
+        </h2>
+        <p class="muted small">
+         Share the invite code to invite another member.
+        </p>
+       </div>
+      </div>
+      <div class="member-list" id="member-list">
+       <div class="member-row">
+        <span aria-hidden="true" class="avatar">
+         N
+        </span>
+        <div class="grow">
+         <strong>
+          Zhanibek
+         </strong>
+         <p class="small muted">
+          Group member
+         </p>
+        </div>
+        <span class="pill">
+         You
+        </span>
+       </div>
+       <div class="member-row">
+        <span aria-hidden="true" class="avatar">
+         A
+        </span>
+        <div class="grow">
+         <strong>
+          Alisher
+         </strong>
+         <p class="small muted">
+          Group member
+         </p>
+        </div>
+       </div>
+       <div class="member-row">
+        <span aria-hidden="true" class="avatar">
+         D
+        </span>
+        <div class="grow">
+         <strong>
+          Daniyar
+         </strong>
+         <p class="small muted">
+          Group member
+         </p>
+        </div>
+       </div>
+       <div class="member-row">
+        <span aria-hidden="true" class="avatar">
+         A
+        </span>
+        <div class="grow">
+         <strong>
+          Arman
+         </strong>
+         <p class="small muted">
+          Group member
+         </p>
+        </div>
+       </div>
+      </div>
+     </section>
+    </section>
+   </div>
+  </main>
+  <dialog aria-labelledby="expense-dialog-title" id="expense-dialog">
+   <div class="dialog-body">
+    <div class="dialog-head">
+     <div>
+      <h2 id="expense-dialog-title">
+       Add expense
+      </h2>
+      <p>
+       Split the cost equally among selected members.
+      </p>
+     </div>
+     <button aria-label="Close dialog" class="icon-btn close-btn" data-close="" type="button">
+      <svg aria-hidden="true" class="icon">
+       <use href="assets/icons.svg#x">
+       </use>
+      </svg>
+     </button>
+    </div>
+    <form class="form" data-action="create-expense" data-feedback="expense-error" id="expense-form" method="post">
+     <input name="expense_id" type="hidden" value=""/>
+     <div class="field">
+      <label for="expense-description">
+       Description
+      </label>
+      <input id="expense-description" maxlength="100" name="description" placeholder="e.g. Dinner" required=""/>
+     </div>
+     <div class="field">
+      <label for="expense-amount">
+       Amount (KZT)
+      </label>
+      <input id="expense-amount" inputmode="decimal" max="999999999.99" min="0" name="amount" placeholder="0" required="" step="1" type="number"/>
+     </div>
+     <div class="field">
+      <label for="expense-payer">
+       Paid by
+      </label>
+      <select id="expense-payer" name="payer_id" required="">
+       <option value="u1">
+        Zhanibek
+       </option>
+       <option value="u2">
+        Alisher
+       </option>
+       <option value="u3">
+        Daniyar
+       </option>
+       <option value="u4">
+        Arman
+       </option>
+      </select>
+     </div>
+     <fieldset class="participants">
+      <legend>
+       Split equally between
+      </legend>
+      <div id="participants">
+       <label class="participant">
+        <input checked="" name="participant_ids" type="checkbox" value="u1"/>
+        <span class="grow">
+         Zhanibek
+        </span>
+       </label>
+       <label class="participant">
+        <input checked="" name="participant_ids" type="checkbox" value="u2"/>
+        <span class="grow">
+         Alisher
+        </span>
+       </label>
+       <label class="participant">
+        <input checked="" name="participant_ids" type="checkbox" value="u3"/>
+        <span class="grow">
+         Daniyar
+        </span>
+       </label>
+       <label class="participant">
+        <input checked="" name="participant_ids" type="checkbox" value="u4"/>
+        <span class="grow">
+         Arman
+        </span>
+       </label>
+      </div>
+     </fieldset>
+     <div class="split-preview">
+      <span id="split-label">
+       Split method
+      </span>
+      <strong aria-live="polite" id="split-amount">
+       Equal shares
+      </strong>
+     </div>
+     <p class="field-error" id="expense-error" role="alert">
+     </p>
+     <div class="form-footer">
+      <button class="btn secondary" data-close="" type="button">
+       Cancel
+      </button>
+      <button class="btn primary" type="submit">
+       Save expense
+      </button>
+     </div>
+    </form>
+   </div>
+  </dialog>
+  <dialog aria-labelledby="delete-dialog-title" id="delete-dialog">
+   <div class="dialog-body">
+    <div class="dialog-head">
+     <div>
+      <h2 id="delete-dialog-title">
+       Delete expense?
+      </h2>
+      <p>
+       This will remove the expense and its recorded shares.
+      </p>
+     </div>
+     <button aria-label="Close dialog" class="icon-btn close-btn" data-close="" type="button">
+      <svg aria-hidden="true" class="icon">
+       <use href="assets/icons.svg#x">
+       </use>
+      </svg>
+     </button>
+    </div>
+    <form class="form" data-action="delete-expense" data-feedback="delete-error" id="delete-form" method="post">
+     <input name="expense_id" type="hidden" value=""/>
+     <p id="delete-description">
+     </p>
+     <p class="field-error" id="delete-error" role="alert">
+     </p>
+     <div class="form-footer">
+      <button class="btn secondary" data-close="" type="button">
+       Cancel
+      </button>
+      <button class="btn danger" id="confirm-delete" type="submit">
+       Delete expense
+      </button>
+     </div>
+    </form>
+   </div>
+  </dialog>
+  <footer class="footer">
+   SplitMate · Shared expenses, made simple.
+  </footer>
+  <div aria-live="polite" class="toast" hidden="" id="toast" role="status">
+  </div>
+ </body>
+</html>
