@@ -5,13 +5,16 @@
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <meta content="#16866a" name="theme-color"/>
   <title>
-   Create your account | SplitMate
+   Create your account | DormChores
   </title>
   <link href="assets/logo.svg" rel="icon" type="image/svg+xml"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/responsive.css" rel="stylesheet"/>
-  <script defer="" src="js/ui.js">
-  </script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
  </head>
  <body data-page="register">
   <a class="skip" href="#main">
@@ -21,49 +24,46 @@
    <header class="auth-header">
     <a class="brand" href="index.html">
      <img alt="" src="assets/logo.svg"/>
-     SplitMate
+     DormChores
     </a>
    </header>
    <main class="auth-layout" id="main">
     <aside class="auth-aside">
      <span class="eyebrow">
-      Expenses without the awkward maths
+      Shared chores without the arguments
      </span>
      <h1>
-      Share the cost.
+      Clear tasks.
       <br/>
-      Keep it fair.
+      Fair turns.
      </h1>
      <p>
-      Track group expenses, split costs equally and see who owes what, all in one place.
+      Create a room for your dorm, invite roommates with a code and see who is responsible for each chore.
      </p>
-     <div aria-label="Example balance" class="auth-preview">
+     <div aria-label="Example chores" class="auth-preview">
       <div class="row">
        <span class="small muted">
-        Apartment 24 · Your balance
+        Room 101 · This week
        </span>
        <svg aria-hidden="true" class="icon">
-        <use href="assets/icons.svg#wallet">
+        <use href="assets/icons.svg#home">
         </use>
        </svg>
       </div>
-      <strong class="stat-value positive">
-       +10,000 ₸
-      </strong>
       <div class="row">
        <span>
-        Groceries
+        Take out the trash
        </span>
        <strong>
-        20,000 ₸
+        Aigerim
        </strong>
       </div>
       <div class="row">
        <span>
-        Internet
+        Wash the floor
        </span>
        <strong>
-        8,000 ₸
+        Done
        </strong>
       </div>
      </div>
@@ -74,7 +74,7 @@
        Create your account
       </h1>
       <p>
-       Start managing shared expenses together.
+       Join your dorm room and share the chores.
       </p>
      </header>
      <form class="form" data-action="register" data-feedback="auth-error" id="auth-form" method="post">
@@ -134,21 +134,11 @@
        Sign in
       </a>
      </p>
-     <p class="auth-note">
-      Interface preview only. Account access will be connected to the API.
-     </p>
-     <a class="small" href="index.html">
-      Preview dashboard
-      <svg aria-hidden="true" class="icon">
-       <use href="assets/icons.svg#arrow-right">
-       </use>
-      </svg>
-     </a>
     </section>
    </main>
   </div>
   <footer class="footer">
-   SplitMate · Shared expenses, made simple.
+   DormChores · Shared dorm chores, made fair.
   </footer>
   <div aria-live="polite" class="toast" hidden="" id="toast" role="status">
   </div>

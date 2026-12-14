@@ -939,3 +939,43 @@ dialog[open] {
 input[type="hidden"] {
     display: none;
 }
+
+/* Student 4: styles for the chore list and API states */
+.btn.small {
+    padding:7px 12px;
+    font-size:.84rem;
+}
+
+.toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+}
+
+.toolbar select {
+    width:auto;
+}
+
+.chore-done h3 {
+    color:var(--muted);
+    text-decoration:line-through;
+}
+
+.pill-open {
+    background:#fff6dd;
+    color:#7a5600;
+}
+
+.notice button {
+    margin-left:8px;
+}
+
+.notice[data-state] {
+    margin-bottom:12px;
+}
+
+/* Student 4: the generic input rule above was overriding the search icon padding */
+.search input[type="search"] {
+    padding-left:39px;
+}

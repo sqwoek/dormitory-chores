@@ -4,258 +4,93 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <meta content="#16866a" name="theme-color"/>
-  <title>
-   My groups | SplitMate
-  </title>
+  <title>My rooms | DormChores</title>
   <link href="assets/logo.svg" rel="icon" type="image/svg+xml"/>
   <link href="css/style.css" rel="stylesheet"/>
   <link href="css/responsive.css" rel="stylesheet"/>
-  <script defer="" src="js/ui.js">
-  </script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/dashboard.js"></script>
  </head>
  <body data-page="dashboard">
-  <a class="skip" href="#main">
-   Skip to content
-  </a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
    <nav aria-label="Main navigation" class="nav">
-    <a class="brand" href="index.html">
-     <img alt="" src="assets/logo.svg"/>
-     SplitMate
-    </a>
+    <a class="brand" href="index.html"><img alt="" src="assets/logo.svg"/>DormChores</a>
     <div class="nav-right">
-     <a class="nav-link" href="index.html">
-      My groups
-     </a>
-     <span aria-hidden="true" class="avatar" data-user-initial="">
-      N
-     </span>
-     <span class="user-name small" data-user-name="">
-      Zhanibek
-     </span>
+     <a class="nav-link" href="index.html">My rooms</a>
+     <span aria-hidden="true" class="avatar" data-user-initial></span>
+     <span class="user-name small" data-user-name></span>
      <a class="btn ghost" href="login.html" id="logout">
-      <svg aria-hidden="true" class="icon">
-       <use href="assets/icons.svg#logout">
-       </use>
-      </svg>
-      <span>
-       Log out
-      </span>
+      <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#logout"></use></svg>
+      <span>Log out</span>
      </a>
     </div>
    </nav>
   </header>
   <main class="container" id="main">
-   <div class="demo-banner">
-    <svg aria-hidden="true" class="icon">
-     <use href="assets/icons.svg#info">
-     </use>
-    </svg>
-    <span>
-     Interface preview · Example data only. Forms will be connected to the API.
-    </span>
-   </div>
    <header class="heading">
     <div>
-     <span class="eyebrow">
-      Overview
-     </span>
-     <h1>
-      My groups
-     </h1>
-     <p>
-      Manage your shared expenses in one place.
-     </p>
+     <span class="eyebrow">Overview</span>
+     <h1>My rooms</h1>
+     <p>Rooms you manage or have joined with an invite code.</p>
     </div>
     <div class="actions">
-     <button class="btn secondary" data-open="join-dialog" type="button">
-      <svg aria-hidden="true" class="icon">
-       <use href="assets/icons.svg#users">
-       </use>
-      </svg>
-      Join group
-     </button>
-     <button class="btn primary" data-open="create-dialog" type="button">
-      <svg aria-hidden="true" class="icon">
-       <use href="assets/icons.svg#plus">
-       </use>
-      </svg>
-      Create group
-     </button>
+     <button class="btn secondary" data-open="join-dialog" type="button"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#users"></use></svg>Join room</button>
+     <button class="btn primary" data-open="create-dialog" type="button"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#plus"></use></svg>Create room</button>
     </div>
    </header>
-   <section aria-label="Your balance overview" class="stats">
+   <section aria-label="Your rooms overview" class="stats">
     <article class="stat">
-     <div class="row">
-      <span class="stat-label">
-       Total expenses
-      </span>
-      <span class="stat-icon">
-       <svg aria-hidden="true" class="icon">
-        <use href="assets/icons.svg#receipt">
-        </use>
-       </svg>
-      </span>
-     </div>
-     <strong class="stat-value" id="total-expenses">
-      40,000 ₸
-     </strong>
-     <small>
-      Across your groups
-     </small>
+     <div class="row"><span class="stat-label">Rooms</span><span class="stat-icon"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#home"></use></svg></span></div>
+     <strong class="stat-value" id="stat-rooms">–</strong><small>All your rooms</small>
     </article>
     <article class="stat">
-     <div class="row">
-      <span class="stat-label">
-       You are owed
-      </span>
-      <span class="stat-icon">
-       <svg aria-hidden="true" class="icon">
-        <use href="assets/icons.svg#arrow-down-left">
-        </use>
-       </svg>
-      </span>
-     </div>
-     <strong class="stat-value positive" id="owed">
-      10,000 ₸
-     </strong>
-     <small>
-      Positive group balances
-     </small>
+     <div class="row"><span class="stat-label">You manage</span><span class="stat-icon"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#list"></use></svg></span></div>
+     <strong class="stat-value" id="stat-managed">–</strong><small>Rooms where you assign chores</small>
     </article>
     <article class="stat">
-     <div class="row">
-      <span class="stat-label">
-       You owe
-      </span>
-      <span class="stat-icon">
-       <svg aria-hidden="true" class="icon">
-        <use href="assets/icons.svg#arrow-up-right">
-        </use>
-       </svg>
-      </span>
-     </div>
-     <strong class="stat-value" id="owe">
-      0 ₸
-     </strong>
-     <small>
-      Negative group balances
-     </small>
+     <div class="row"><span class="stat-label">You joined</span><span class="stat-icon"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#users"></use></svg></span></div>
+     <strong class="stat-value" id="stat-member">–</strong><small>Rooms where you are a member</small>
     </article>
    </section>
-   <section aria-labelledby="groups-title">
+   <section aria-labelledby="rooms-title">
     <div class="section-title">
-     <h2 id="groups-title">
-      Your groups
-      <span class="muted small" id="group-count">
-       (1)
-      </span>
-     </h2>
+     <h2 id="rooms-title">Your rooms <span class="muted small" id="room-count"></span></h2>
      <div class="search">
-      <svg aria-hidden="true" class="icon">
-       <use href="assets/icons.svg#search">
-       </use>
-      </svg>
-      <label class="sr-only" for="group-search">
-       Search groups
-      </label>
-      <input id="group-search" placeholder="Search groups" type="search"/>
+      <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#search"></use></svg>
+      <label class="sr-only" for="room-search">Search rooms</label>
+      <input id="room-search" placeholder="Search rooms" type="search"/>
      </div>
     </div>
-    <div aria-live="polite" id="group-state">
-     <p class="loading" data-state="loading" hidden="">
-      <span aria-hidden="true" class="spinner">
-      </span>
-      Loading…
-     </p>
-     <div class="empty" data-state="empty" hidden="">
-      <h3>
-       No groups yet. Create or join one.
-      </h3>
-     </div>
-     <p class="notice error" data-state="error" hidden="">
-      Could not load data. Please try again.
-     </p>
-     <p class="notice" data-state="success" hidden="">
-      Changes saved successfully.
-     </p>
-     <p class="empty" data-search-empty="" hidden="">
-      No matching results.
-     </p>
-    </div>
-    <div class="group-grid" id="group-list">
-     <!-- Example card. Replace with actual groups from the API. -->
-     <a class="group-card" data-group-id="apartment" href="group.html?id=apartment">
-      <div class="row">
-       <span class="group-icon">
-        <svg aria-hidden="true" class="icon">
-         <use href="assets/icons.svg#home">
-         </use>
-        </svg>
-       </span>
-       <svg aria-hidden="true" class="icon">
-        <use href="assets/icons.svg#arrow-right">
-        </use>
-       </svg>
+      <div aria-live="polite" id="room-state">
+       <p class="loading" data-state="loading" hidden><span aria-hidden="true" class="spinner"></span>Loading…</p>
+       <div class="empty" data-state="empty" hidden><h3 data-message>No rooms yet. Create a room or join one with an invite code.</h3></div>
+       <div class="notice error" data-state="error" hidden><span data-message>Could not load data. Please try again.</span> <button class="btn secondary small" data-retry type="button">Try again</button></div>
+       <p class="notice" data-state="success" hidden data-message>Changes saved successfully.</p>
+       <p class="empty" data-search-empty hidden>No matching results.</p>
       </div>
-      <h3>
-       Apartment 24
-      </h3>
-      <p class="small muted">
-       4 members · Shared living expenses
-      </p>
-      <div class="group-bottom">
-       <span class="small muted">
-        Your balance
-       </span>
-       <strong class="positive">
-        +10,000 ₸
-       </strong>
-      </div>
-     </a>
-    </div>
+    <div class="group-grid" id="room-list"></div>
    </section>
   </main>
   <dialog aria-labelledby="create-dialog-title" id="create-dialog">
    <div class="dialog-body">
     <div class="dialog-head">
-     <div>
-      <h2 id="create-dialog-title">
-       Create a group
-      </h2>
-      <p>
-       Give your shared expenses a place to live.
-      </p>
-     </div>
-     <button aria-label="Close dialog" class="icon-btn close-btn" data-close="" type="button">
-      <svg aria-hidden="true" class="icon">
-       <use href="assets/icons.svg#x">
-       </use>
-      </svg>
-     </button>
+     <div><h2 id="create-dialog-title">Create a room</h2><p>You become the room manager and get an invite code to share.</p></div>
+     <button aria-label="Close dialog" class="icon-btn close-btn" data-close type="button"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#x"></use></svg></button>
     </div>
-    <form class="form" data-action="create-group" data-feedback="create-error" id="create-form" method="post">
+    <form class="form" data-feedback="create-error" id="create-form" method="post" novalidate>
      <div class="field">
-      <label for="group-name">
-       Group name
-      </label>
-      <input id="group-name" maxlength="60" name="name" placeholder="e.g. Weekend trip" required=""/>
+      <label for="room-name">Room name</label>
+      <input id="room-name" maxlength="100" name="name" placeholder="e.g. Room 101" required/>
      </div>
-     <div class="field">
-      <label for="group-description">
-       Description (optional)
-      </label>
-      <input id="group-description" maxlength="120" name="description" placeholder="What is this group for?"/>
-     </div>
-     <p class="field-error" id="create-error" role="alert">
-     </p>
+     <p class="field-error" id="create-error" role="alert"></p>
      <div class="form-footer">
-      <button class="btn secondary" data-close="" type="button">
-       Cancel
-      </button>
-      <button class="btn primary" type="submit">
-       Create group
-      </button>
+      <button class="btn secondary" data-close type="button">Cancel</button>
+      <button class="btn primary" type="submit">Create room</button>
      </div>
     </form>
    </div>
@@ -263,48 +98,24 @@
   <dialog aria-labelledby="join-dialog-title" id="join-dialog">
    <div class="dialog-body">
     <div class="dialog-head">
-     <div>
-      <h2 id="join-dialog-title">
-       Join a group
-      </h2>
-      <p>
-       Enter the invite code shared by a group member.
-      </p>
-     </div>
-     <button aria-label="Close dialog" class="icon-btn close-btn" data-close="" type="button">
-      <svg aria-hidden="true" class="icon">
-       <use href="assets/icons.svg#x">
-       </use>
-      </svg>
-     </button>
+     <div><h2 id="join-dialog-title">Join a room</h2><p>Enter the 8-character code from a room member.</p></div>
+     <button aria-label="Close dialog" class="icon-btn close-btn" data-close type="button"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#x"></use></svg></button>
     </div>
-    <form class="form" data-action="join-group" data-feedback="join-error" id="join-form" method="post">
+    <form class="form" data-feedback="join-error" id="join-form" method="post" novalidate>
      <div class="field">
-      <label for="invite-code">
-       Invite code
-      </label>
-      <input aria-describedby="join-hint" autocomplete="off" id="invite-code" maxlength="20" name="code" placeholder="e.g. TRIP26" required=""/>
-      <small id="join-hint">
-       Ask a group member for their invite code.
-      </small>
+      <label for="invite-code">Invite code</label>
+      <input aria-describedby="join-hint" autocapitalize="characters" autocomplete="off" id="invite-code" maxlength="8" minlength="8" name="code" placeholder="e.g. 9F2A1C0B" required/>
+      <small id="join-hint">Ask a room member for the code.</small>
      </div>
-     <p class="field-error" id="join-error" role="alert">
-     </p>
+     <p class="field-error" id="join-error" role="alert"></p>
      <div class="form-footer">
-      <button class="btn secondary" data-close="" type="button">
-       Cancel
-      </button>
-      <button class="btn primary" type="submit">
-       Join group
-      </button>
+      <button class="btn secondary" data-close type="button">Cancel</button>
+      <button class="btn primary" type="submit">Join room</button>
      </div>
     </form>
    </div>
   </dialog>
-  <footer class="footer">
-   SplitMate · Shared expenses, made simple.
-  </footer>
-  <div aria-live="polite" class="toast" hidden="" id="toast" role="status">
-  </div>
+  <footer class="footer">DormChores · Shared dorm chores, made fair.</footer>
+  <div aria-live="polite" class="toast" hidden id="toast" role="status"></div>
  </body>
 </html>
