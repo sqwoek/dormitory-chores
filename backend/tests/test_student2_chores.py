@@ -62,9 +62,11 @@ def test_chore_crud_and_filters(client_and_ids):
     chore_id = response.json()["id"]
     assert response.json()["title"] == "Clean kitchen"
     assert len(client.get(url).json()) == 1
-    assert client.patch(f"{url}/{chore_id}", json={"title": "Clean floor"}).status_code == 200
-    assert client.get(url, params={"state": "open"}).status_code == 200
-    assert client.delete(f"{url}/{chore_id}").status_code == 204
+    assert response.json()["assignee_name"] == "Member"
+    assert client.patch(f"/api/chores/{chore_id}", json={"title": "Clean floor"}).status_code == 200
+    assert client.get(url, params={"status": "open"}).status_code == 200
+    assert client.get(url, params={"assignee_id": ids["member"]}).json()[0]["id"] == chore_id
+    assert client.delete(f"/api/chores/{chore_id}").status_code == 204
     assert client.get(url).json() == []
 
 def test_manager_and_assignee_permissions(client_and_ids):
@@ -76,10 +78,11 @@ def test_manager_and_assignee_permissions(client_and_ids):
     created = client.post(url, json={"title": "Take out trash",
                                      "assignee_id": ids["member"]})
     chore_id = created.json()["id"]
-    assert client.post(f"{url}/{chore_id}/complete").status_code == 403
+    assert client.post(f"/api/chores/{chore_id}/complete").status_code == 403
     selected["user_id"] = ids["member"]
-    assert client.post(f"{url}/{chore_id}/complete").status_code == 200
-    assert len(client.get(url, params={"state": "completed"}).json()) == 1
+    assert client.post(f"/api/chores/{chore_id}/complete").status_code == 200
+    assert len(client.get(url, params={"status": "completed"}).json()) == 1
+    assert client.post(f"/api/chores/{chore_id}/complete").status_code == 409
 
 def test_nonmembers_cannot_access_room_or_be_assignees(client_and_ids):
     client, ids, selected = client_and_ids

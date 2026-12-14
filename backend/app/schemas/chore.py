@@ -18,6 +18,7 @@ class ChoreOut(BaseModel):
     title: str
     description: str | None
     assignee_id: int | None
+    assignee_name: str | None
     created_by_id: int
     is_completed: bool
     completed_at: datetime | None

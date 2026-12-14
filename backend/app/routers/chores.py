@@ -24,10 +24,8 @@ def require_manager(db: Session, room_id: int, user_id: int) -> None:
     if require_membership(db, room_id, user_id).role != ROLE_MANAGER:
         raise HTTPException(status_code=403, detail="Room manager permission required")
 
-def get_room_chore(db: Session, room_id: int, chore_id: int) -> Chore:
-    chore = db.scalar(select(Chore).where(
-        Chore.id == chore_id, Chore.room_id == room_id
-    ))
+def get_chore(db: Session, chore_id: int) -> Chore:
+    chore = db.get(Chore, chore_id)
     if chore is None:
         raise HTTPException(status_code=404, detail="Chore not found")
     return chore
@@ -54,27 +52,27 @@ def create_chore(room_id: int, payload: ChoreCreate,
 
 @router.get("/rooms/{room_id}/chores", response_model=list[ChoreOut])
 def list_chores(room_id: int,
-                state: Literal["all", "open", "completed"] = Query("all"),
+                status_filter: Literal["all", "open", "completed"] = Query("all", alias="status"),
                 assignee_id: int | None = Query(None, gt=0),
                 db: Session = Depends(get_db),
                 user: User = Depends(get_current_user)):
     require_membership(db, room_id, user.id)
     query = select(Chore).where(Chore.room_id == room_id)
-    if state == "open":
+    if status_filter == "open":
         query = query.where(Chore.is_completed.is_(False))
-    elif state == "completed":
+    elif status_filter == "completed":
         query = query.where(Chore.is_completed.is_(True))
     if assignee_id is not None:
         require_membership(db, room_id, assignee_id)
         query = query.where(Chore.assignee_id == assignee_id)
     return list(db.scalars(query.order_by(Chore.created_at.desc())).all())
 
-@router.patch("/rooms/{room_id}/chores/{chore_id}", response_model=ChoreOut)
-def update_chore(room_id: int, chore_id: int, payload: ChoreUpdate,
+@router.patch("/chores/{chore_id}", response_model=ChoreOut)
+def update_chore(chore_id: int, payload: ChoreUpdate,
                  db: Session = Depends(get_db),
                  user: User = Depends(get_current_user)):
-    require_manager(db, room_id, user.id)
-    chore = get_room_chore(db, room_id, chore_id)
+    chore = get_chore(db, chore_id)
+    require_manager(db, chore.room_id, user.id)
     changes = payload.model_dump(exclude_unset=True)
     if "title" in changes:
         title = (changes["title"] or "").strip()
@@ -82,30 +80,31 @@ def update_chore(room_id: int, chore_id: int, payload: ChoreUpdate,
             raise HTTPException(status_code=422, detail="Title cannot be blank")
         changes["title"] = title
     if changes.get("assignee_id") is not None:
-        require_membership(db, room_id, changes["assignee_id"])
+        require_membership(db, chore.room_id, changes["assignee_id"])
     for field, value in changes.items():
         setattr(chore, field, value)
     db.commit()
     db.refresh(chore)
     return chore
 
-@router.delete("/rooms/{room_id}/chores/{chore_id}",
+@router.delete("/chores/{chore_id}",
                status_code=status.HTTP_204_NO_CONTENT)
-def delete_chore(room_id: int, chore_id: int,
+def delete_chore(chore_id: int,
                  db: Session = Depends(get_db),
                  user: User = Depends(get_current_user)):
-    require_manager(db, room_id, user.id)
-    db.delete(get_room_chore(db, room_id, chore_id))
+    chore = get_chore(db, chore_id)
+    require_manager(db, chore.room_id, user.id)
+    db.delete(chore)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
-@router.post("/rooms/{room_id}/chores/{chore_id}/complete",
+@router.post("/chores/{chore_id}/complete",
              response_model=ChoreOut)
-def complete_chore(room_id: int, chore_id: int,
+def complete_chore(chore_id: int,
                    db: Session = Depends(get_db),
                    user: User = Depends(get_current_user)):
-    require_membership(db, room_id, user.id)
-    chore = get_room_chore(db, room_id, chore_id)
+    chore = get_chore(db, chore_id)
+    require_membership(db, chore.room_id, user.id)
     if chore.assignee_id != user.id:
         raise HTTPException(status_code=403,
                             detail="Only the assigned member can complete this chore")
