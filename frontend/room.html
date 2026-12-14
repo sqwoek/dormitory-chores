@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="#16866a" name="theme-color"/>
+  <title>Room | DormChores</title>
+  <link href="assets/logo.svg" rel="icon" type="image/svg+xml"/>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/responsive.css" rel="stylesheet"/>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/room.js"></script>
+ </head>
+ <body data-page="room">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+   <nav aria-label="Main navigation" class="nav">
+    <a class="brand" href="index.html"><img alt="" src="assets/logo.svg"/>DormChores</a>
+    <div class="nav-right">
+     <a class="nav-link" href="index.html">My rooms</a>
+     <span aria-hidden="true" class="avatar" data-user-initial></span>
+     <span class="user-name small" data-user-name></span>
+     <a class="btn ghost" href="login.html" id="logout">
+      <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#logout"></use></svg>
+      <span>Log out</span>
+     </a>
+    </div>
+   </nav>
+  </header>
+  <main class="container" id="main">
+   <nav aria-label="Breadcrumb" class="breadcrumbs">
+    <a href="index.html"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#arrow-left"></use></svg>My rooms</a>
+    <span aria-hidden="true">/</span>
+    <span id="crumb-name">Room</span>
+   </nav>
+   <div class="notice error" hidden id="room-error" role="alert"><span id="room-error-text">Room not found or unavailable.</span> <button class="btn secondary small" id="room-retry" type="button">Try again</button></div>
+   <div id="room-content">
+    <header class="heading group-heading">
+     <div>
+      <span class="eyebrow" id="room-role">Room</span>
+      <h1 id="room-title">Loading…</h1>
+      <div class="invite">
+       <span id="member-count"></span>
+       <span aria-hidden="true">·</span>
+       <span>Invite code:</span>
+       <code id="room-code">–</code>
+       <button aria-label="Copy invite code" class="icon-btn" id="copy-code" type="button"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#copy"></use></svg></button>
+      </div>
+     </div>
+     <div class="actions">
+      <button class="btn primary" hidden id="add-chore" type="button"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#plus"></use></svg>Add chore</button>
+     </div>
+    </header>
+    <section aria-label="Room overview" class="stats">
+     <article class="stat">
+      <div class="row"><span class="stat-label">Open chores</span><span class="stat-icon"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#list"></use></svg></span></div>
+      <strong class="stat-value" id="stat-open">–</strong><small>Still to do</small>
+     </article>
+     <article class="stat">
+      <div class="row"><span class="stat-label">Completed</span><span class="stat-icon"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#check"></use></svg></span></div>
+      <strong class="stat-value positive" id="stat-done">–</strong><small>Marked as done</small>
+     </article>
+     <article class="stat">
+      <div class="row"><span class="stat-label">Assigned to you</span><span class="stat-icon"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#users"></use></svg></span></div>
+      <strong class="stat-value" id="stat-mine">–</strong><small>Your open chores</small>
+     </article>
+    </section>
+    <section class="panel">
+     <div aria-label="Room sections" class="tabs" role="tablist">
+      <button aria-controls="panel-chores" aria-selected="true" class="tab" id="tab-chores" role="tab" type="button">Chores</button>
+      <button aria-controls="panel-members" aria-selected="false" class="tab" id="tab-members" role="tab" tabindex="-1" type="button">Members</button>
+     </div>
+     <section aria-labelledby="tab-chores" class="tab-panel" id="panel-chores" role="tabpanel" tabindex="0">
+      <div class="section-title">
+       <div><h2>Chores</h2><p class="muted small">Only the assignee can mark a chore as done.</p></div>
+       <div class="toolbar">
+        <label class="sr-only" for="chore-filter">Filter chores</label>
+        <select id="chore-filter">
+         <option value="all">All chores</option>
+         <option value="open">Open</option>
+         <option value="done">Completed</option>
+         <option value="mine">Assigned to me</option>
+         <option value="unassigned">Unassigned</option>
+        </select>
+        <div class="search">
+         <svg aria-hidden="true" class="icon"><use href="assets/icons.svg#search"></use></svg>
+         <label class="sr-only" for="chore-search">Search chores</label>
+         <input id="chore-search" placeholder="Search chores" type="search"/>
+        </div>
+       </div>
+      </div>
+      <div aria-live="polite" id="chore-state">
+       <p class="loading" data-state="loading" hidden><span aria-hidden="true" class="spinner"></span>Loading…</p>
+       <div class="empty" data-state="empty" hidden><h3 data-message>No chores yet.</h3></div>
+       <div class="notice error" data-state="error" hidden><span data-message>Could not load data. Please try again.</span> <button class="btn secondary small" data-retry type="button">Try again</button></div>
+       <p class="notice" data-state="success" hidden data-message>Changes saved successfully.</p>
+       <p class="empty" data-search-empty hidden>No matching results.</p>
+      </div>
+      <div id="chore-list"></div>
+     </section>
+     <section aria-labelledby="tab-members" class="tab-panel" hidden id="panel-members" role="tabpanel" tabindex="0">
+      <div class="section-title">
+       <div><h2>Room members</h2><p class="muted small">Share the invite code to add a roommate.</p></div>
+      </div>
+      <div class="member-list" id="member-list"></div>
+     </section>
+    </section>
+   </div>
+  </main>
+  <dialog aria-labelledby="chore-dialog-title" id="chore-dialog">
+   <div class="dialog-body">
+    <div class="dialog-head">
+     <div><h2 id="chore-dialog-title">Add chore</h2><p>Assign it to a room member now, or leave it unassigned.</p></div>
+     <button aria-label="Close dialog" class="icon-btn close-btn" data-close type="button"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#x"></use></svg></button>
+    </div>
+    <form class="form" data-feedback="chore-error" id="chore-form" method="post" novalidate>
+     <input name="chore_id" type="hidden" value=""/>
+     <div class="field">
+      <label for="chore-title">Title</label>
+      <input id="chore-title" maxlength="150" name="title" placeholder="e.g. Wash the kitchen floor" required/>
+     </div>
+     <div class="field">
+      <label for="chore-description">Description (optional)</label>
+      <input id="chore-description" maxlength="500" name="description" placeholder="Any details"/>
+     </div>
+     <div class="field">
+      <label for="chore-assignee">Assigned to</label>
+      <select id="chore-assignee" name="assignee_id"><option value="">Unassigned</option></select>
+     </div>
+     <p class="field-error" id="chore-error" role="alert"></p>
+     <div class="form-footer">
+      <button class="btn secondary" data-close type="button">Cancel</button>
+      <button class="btn primary" type="submit">Save chore</button>
+     </div>
+    </form>
+   </div>
+  </dialog>
+  <dialog aria-labelledby="delete-dialog-title" id="delete-dialog">
+   <div class="dialog-body">
+    <div class="dialog-head">
+     <div><h2 id="delete-dialog-title">Delete chore?</h2><p>This permanently removes the chore from the room.</p></div>
+     <button aria-label="Close dialog" class="icon-btn close-btn" data-close type="button"><svg aria-hidden="true" class="icon"><use href="assets/icons.svg#x"></use></svg></button>
+    </div>
+    <form class="form" data-feedback="delete-error" id="delete-form" method="post">
+     <input name="chore_id" type="hidden" value=""/>
+     <p id="delete-description"></p>
+     <p class="field-error" id="delete-error" role="alert"></p>
+     <div class="form-footer">
+      <button class="btn secondary" data-close type="button">Cancel</button>
+      <button class="btn danger" id="confirm-delete" type="submit">Delete chore</button>
+     </div>
+    </form>
+   </div>
+  </dialog>
+  <footer class="footer">DormChores · Shared dorm chores, made fair.</footer>
+  <div aria-live="polite" class="toast" hidden id="toast" role="status"></div>
+ </body>
+</html>

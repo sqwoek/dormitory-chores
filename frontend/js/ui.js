@@ -1,4 +1,6 @@
 // Student 3: interface behaviour only. No API, storage or business logic.
+// (Student 4 removed the expense-specific code and the preview submit fallback;
+// forms are now handled by js/auth.js, js/dashboard.js and js/room.js.)
 const tabs = document.querySelectorAll('[role="tab"]');
 
 // Open and close native dialogs (Escape is supported by the browser).
@@ -48,64 +50,10 @@ tabs.forEach((tab, index) => {
     });
 });
 
-// Filter only the visible list, without changing data.
-function setupSearch(inputId, listId, stateId) {
-    const input = document.getElementById(inputId);
-    if (!input) return;
-    input.addEventListener('input', () => {
-        const query = input.value.trim().toLowerCase();
-        const rows = document.getElementById(listId).children;
-        let matches = 0;
-        for (const row of rows) {
-            row.hidden = !row.textContent.toLowerCase().includes(query);
-            if (!row.hidden) matches++;
-        }
-        document.querySelector('#' + stateId + ' [data-search-empty]').hidden =
-            !query || !rows.length || matches > 0;
-    });
-}
-setupSearch('group-search', 'group-list', 'group-state');
-setupSearch('expense-search', 'expense-list', 'expense-state');
-
-// Open an empty expense form or fill it from the selected expense row.
-const expenseForm = document.getElementById('expense-form');
-function openExpense(row) {
-    expenseForm.reset();
-    expenseForm.elements.expense_id.value = row ? row.dataset.expenseId : '';
-    expenseForm.dataset.action = row ? 'update-expense' : 'create-expense';
-    document.getElementById('expense-dialog-title').textContent = row ? 'Edit expense' : 'Add expense';
-    document.getElementById('expense-error').textContent = '';
-    if (row) {
-        expenseForm.elements.description.value = row.dataset.description;
-        expenseForm.elements.amount.value = row.dataset.amount;
-        expenseForm.elements.payer_id.value = row.dataset.payerId;
-        const participants = row.dataset.participants.split(',');
-        expenseForm.querySelectorAll('[name="participant_ids"]').forEach(input => {
-            input.checked = participants.includes(input.value);
-        });
-    }
-    document.getElementById('expense-dialog').showModal();
-}
-
-if (expenseForm) {
-    document.getElementById('add-expense').addEventListener('click', () => openExpense());
-    document.getElementById('expense-list').addEventListener('click', event => {
-        const row = event.target.closest('[data-expense-id]');
-        if (!row) return;
-        if (event.target.closest('[data-edit]')) openExpense(row);
-        if (event.target.closest('[data-delete]')) {
-            document.getElementById('delete-form').elements.expense_id.value = row.dataset.expenseId;
-            document.getElementById('delete-description').textContent = row.dataset.description;
-            document.getElementById('delete-error').textContent = '';
-            document.getElementById('delete-dialog').showModal();
-        }
-    });
-}
-
 // Copy the displayed invitation code.
 const copy = document.getElementById('copy-code');
 if (copy) copy.addEventListener('click', async () => {
-    const code = document.getElementById('group-code').textContent.trim();
+    const code = document.getElementById('room-code').textContent.trim();
     const toast = document.getElementById('toast');
     try {
         await navigator.clipboard.writeText(code);
@@ -117,7 +65,7 @@ if (copy) copy.addEventListener('click', async () => {
     setTimeout(() => { toast.hidden = true; }, 3500);
 });
 
-// Local form validation only. Student 4 can attach submit listeners to the forms.
+// Local form validation only.
 const confirmPassword = document.getElementById('confirm-password');
 if (confirmPassword) {
     const password = document.getElementById('password');
@@ -127,22 +75,3 @@ if (confirmPassword) {
     password.addEventListener('input', validatePassword);
     confirmPassword.addEventListener('input', validatePassword);
 }
-if (expenseForm) {
-    // Validate the checkbox group before the submit event reaches API handlers.
-    expenseForm.addEventListener('submit', event => {
-        if (!expenseForm.querySelector('[name="participant_ids"]:checked')) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            document.getElementById('expense-error').textContent = 'Select at least one participant.';
-        }
-    });
-}
-
-// Preview fallback. API listeners on individual forms run first and must
-// call preventDefault() synchronously. No fake success and no data is saved.
-document.addEventListener('submit', event => {
-    if (event.defaultPrevented) return;
-    event.preventDefault();
-    const feedback = document.getElementById(event.target.dataset.feedback);
-    if (feedback) feedback.textContent = 'This form is ready for API integration. No data has been saved.';
-});
