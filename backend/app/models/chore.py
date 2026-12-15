@@ -57,3 +57,7 @@ class Chore(Base):
         primaryjoin="foreign(Chore.assignee_id) == User.id"
     )
     creator: Mapped["User"] = relationship(foreign_keys=[created_by_id])
+
+    @property
+    def assignee_name(self) -> str | None:
+        return self.assignee.name if self.assignee is not None else None
