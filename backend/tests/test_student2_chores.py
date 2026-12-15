@@ -91,3 +91,27 @@ def test_nonmembers_cannot_access_room_or_be_assignees(client_and_ids):
                                   "assignee_id": ids["outsider"]}).status_code == 403
     selected["user_id"] = ids["outsider"]
     assert client.get(url).status_code == 403
+
+def test_member_cannot_update_or_delete_and_invalid_ids_are_404(client_and_ids):
+    client, ids, selected = client_and_ids
+    room_url = f"/api/rooms/{ids['room']}/chores"
+    created = client.post(room_url, json={"title": "Clean", "assignee_id": ids["member"]})
+    chore_id = created.json()["id"]
+    selected["user_id"] = ids["member"]
+    assert client.patch(f"/api/chores/{chore_id}", json={"title": "Changed"}).status_code == 403
+    assert client.delete(f"/api/chores/{chore_id}").status_code == 403
+    selected["user_id"] = ids["manager"]
+    assert client.patch("/api/chores/99999", json={"title": "Missing"}).status_code == 404
+    assert client.delete("/api/chores/99999").status_code == 404
+    assert client.post("/api/chores/99999/complete").status_code == 404
+
+def test_invalid_payload_and_assignee_filter(client_and_ids):
+    client, ids, selected = client_and_ids
+    url = f"/api/rooms/{ids['room']}/chores"
+    assert client.post(url, json={"title": "   "}).status_code == 422
+    assert client.post(url, json={"title": ""}).status_code == 422
+    assert client.post(url, json={"title": "x" * 151}).status_code == 422
+    assert client.get(url, params={"status": "unknown"}).status_code == 422
+    assert client.get(url, params={"assignee_id": 0}).status_code == 422
+    selected["user_id"] = ids["outsider"]
+    assert client.get(url, params={"assignee_id": ids["member"]}).status_code == 403
